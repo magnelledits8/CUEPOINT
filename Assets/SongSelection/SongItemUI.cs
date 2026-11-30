@@ -23,10 +23,9 @@ public class SongItemUI : MonoBehaviour
     private void Awake()
     {
         songButton = GetComponent<Button>();
+        controller = GetComponentInParent<SongSelectionController>();
 
-        controller =
-            GetComponentInParent<SongSelectionController>();
-
+        // The normal card must always remain visible.
         SetAlpha(boxL1, 1f);
         SetAlpha(boxL2, 0f);
 
@@ -44,7 +43,9 @@ public class SongItemUI : MonoBehaviour
         float step = Time.unscaledDeltaTime /
                      Mathf.Max(0.01f, fadeDuration);
 
-        Fade(boxL1, isSelected ? 0f : 1f, step);
+        // BoxL1 stays visible.
+        // BoxL2 fades in on top when selected.
+        Fade(boxL1, 1f, step);
         Fade(boxL2, isSelected ? 1f : 0f, step);
     }
 
@@ -52,6 +53,11 @@ public class SongItemUI : MonoBehaviour
     {
         if (controller != null)
             controller.SelectSong(this);
+        else
+            Debug.LogWarning(
+                "SongSelectionController not found for " + name,
+                this
+            );
     }
 
     public void SetSelected(bool selected)
@@ -65,13 +71,7 @@ public class SongItemUI : MonoBehaviour
             return;
 
         Color color = image.color;
-
-        color.a = Mathf.MoveTowards(
-            color.a,
-            target,
-            step
-        );
-
+        color.a = Mathf.MoveTowards(color.a, target, step);
         image.color = color;
     }
 

@@ -5,8 +5,7 @@ using UnityEngine.EventSystems;
 using TMPro;
 
 public class ButtonHoverSwap : MonoBehaviour,
-    IPointerEnterHandler,
-    IPointerExitHandler
+    IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Normal State")]
     public Image box1;
@@ -34,7 +33,7 @@ public class ButtonHoverSwap : MonoBehaviour,
         if (playTrackButton == null)
             playTrackButton = GetComponent<Button>();
 
-        // Set the initial state immediately.
+        // Keep the normal background visible.
         SetAlpha(box1, 1f);
         SetAlpha(box2, 0f);
         SetAlpha(play1, 0f);
@@ -47,15 +46,16 @@ public class ButtonHoverSwap : MonoBehaviour,
     private void Update()
     {
         float speed = Time.unscaledDeltaTime /
-            Mathf.Max(0.01f, fadeDuration);
+                      Mathf.Max(0.01f, fadeDuration);
 
         bool showHover = songSelected && isHovering;
 
-        // Background images.
-        Fade(box1, showHover ? 0f : 1f, speed);
+        // Box1 always stays visible.
+        // Box2 fades in over Box1 on hover.
+        Fade(box1, 1f, speed);
         Fade(box2, showHover ? 1f : 0f, speed);
 
-        // Play icons.
+        // Fade between the normal and hover play icons.
         Fade(play1,
             songSelected && !showHover ? 1f : 0f,
             speed);
@@ -64,7 +64,7 @@ public class ButtonHoverSwap : MonoBehaviour,
             showHover ? 1f : 0f,
             speed);
 
-        // Button text.
+        // Show text only when a song is selected.
         if (buttonText != null)
         {
             Color color = buttonText.color;
@@ -89,14 +89,12 @@ public class ButtonHoverSwap : MonoBehaviour,
         isHovering = false;
     }
 
-    // Call when a song is selected.
     public void SelectSong()
     {
         songSelected = true;
         UpdateButtonState();
     }
 
-    // Call when the selection is cleared.
     public void ClearSelection()
     {
         songSelected = false;
@@ -110,10 +108,7 @@ public class ButtonHoverSwap : MonoBehaviour,
             playTrackButton.interactable = songSelected;
     }
 
-    private void Fade(
-        Image image,
-        float targetAlpha,
-        float speed)
+    private void Fade(Image image, float target, float speed)
     {
         if (image == null)
             return;
@@ -122,7 +117,7 @@ public class ButtonHoverSwap : MonoBehaviour,
 
         color.a = Mathf.MoveTowards(
             color.a,
-            targetAlpha,
+            target,
             speed
         );
 
