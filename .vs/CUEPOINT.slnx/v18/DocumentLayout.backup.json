@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "D:\\New folder (2)\\CUEPOINT\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\FixSongTextLayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\SongSelection\\FixSongTextLayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\new folder (2)\\cuepoint\\assets\\songselection\\fixsongtextlayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\songselection\\fixsongtextlayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:2:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\FixSongTextLayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:2:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\SongSelection\\FixSongTextLayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\new folder (2)\\cuepoint\\assets\\songselection\\songitemui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\songselection\\songitemui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\new folder (2)\\cuepoint\\assets\\songselection\\difficultybadgeui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -45,10 +45,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\new folder (2)\\cuepoint\\assets\\scripts\\sliderscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\sliderscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\new folder (2)\\cuepoint\\assets\\songselection\\songitemui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\songselection\\songitemui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -58,20 +54,20 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 11,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "FixSongTextLayer.cs",
               "DocumentMoniker": "D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\FixSongTextLayer.cs",
               "RelativeDocumentMoniker": "Assets\\SongSelection\\FixSongTextLayer.cs",
               "ToolTip": "D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\FixSongTextLayer.cs",
               "RelativeToolTip": "Assets\\SongSelection\\FixSongTextLayer.cs",
-              "ViewState": "AgIAAF4AAAAAAAAAAADwv3QAAAAlAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T06:13:41.652Z",
-              "IsPinned": true
+              "WhenOpened": "2026-11-29T22:02:13.168Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -83,8 +79,7 @@
               "RelativeToolTip": "Assets\\SongSelection\\DifficultyBadgeUI.cs",
               "ViewState": "AgIAAEYAAAAAAAAAAAAQwGsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T02:54:57.633Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-29T02:54:57.633Z"
             },
             {
               "$type": "Document",
@@ -184,7 +179,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 1,
               "Title": "SongItemUI.cs",
               "DocumentMoniker": "D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\SongItemUI.cs",
               "RelativeDocumentMoniker": "Assets\\SongSelection\\SongItemUI.cs",
@@ -192,19 +187,7 @@
               "RelativeToolTip": "Assets\\SongSelection\\SongItemUI.cs",
               "ViewState": "AgIAAC8AAAAAAAAAAAAQwFcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T02:06:49.74Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "FixSongTextLayer.cs",
-              "DocumentMoniker": "D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\FixSongTextLayer.cs",
-              "RelativeDocumentMoniker": "Assets\\SongSelection\\FixSongTextLayer.cs",
-              "ToolTip": "D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\FixSongTextLayer.cs",
-              "RelativeToolTip": "Assets\\SongSelection\\FixSongTextLayer.cs",
-              "ViewState": "AgIAAFwAAAAAAAAAAAAQwIQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T19:04:40.274Z",
+              "WhenOpened": "2026-11-29T02:06:49.74Z",
               "EditorCaption": ""
             }
           ]
