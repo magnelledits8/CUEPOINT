@@ -12,6 +12,10 @@ public class SongItemUI : MonoBehaviour
     [Header("Song Settings")]
     public string sceneName = "Level1";
 
+    [Header("Optional Audio Preloading")]
+    [Tooltip("Assign the SAME gameplay music AudioClip used in this level. Leave empty to disable preloading.")]
+    public AudioClip gameplayMusicClip;
+
     [Header("Animation")]
     [Range(0.05f, 2f)]
     public float fadeDuration = 0.25f;

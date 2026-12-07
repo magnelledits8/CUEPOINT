@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -33,7 +34,7 @@ public class PlayerJumpAndCrouch : MonoBehaviour
     private float originalColliderHeight;
     private Vector3 originalColliderCenter;
     private Vector3 originalCameraLocalPosition;
-    private Vector3 targetCameraLocalPosition; // Save where the camera should move
+    private Vector3 targetCameraLocalPosition; // Keeps track of where the camera SHOULD be heading
 
     void Awake()
     {
@@ -56,7 +57,7 @@ public class PlayerJumpAndCrouch : MonoBehaviour
         if (mainCameraTransform != null)
         {
             originalCameraLocalPosition = mainCameraTransform.localPosition;
-            targetCameraLocalPosition = originalCameraLocalPosition; // Start at the normal camera position
+            targetCameraLocalPosition = originalCameraLocalPosition; // Start at original position
         }
     }
 
@@ -74,7 +75,7 @@ public class PlayerJumpAndCrouch : MonoBehaviour
 
         if (isSliding) UpdateSlide();
 
-        // Move the camera smoothly when sliding
+        // SMOOTH MOVEMENT: Glides the camera smoothly toward the target (either down or up) every frame
         if (mainCameraTransform != null)
         {
             mainCameraTransform.localPosition = Vector3.Lerp(
@@ -109,7 +110,7 @@ public class PlayerJumpAndCrouch : MonoBehaviour
         isSliding = true;
         slideTimer = slideDuration;
 
-        // Make the hitbox smaller when sliding
+        // Hitbox shrinks instantly to avoid obstacles immediately upon button press
         if (capsuleCollider != null)
         {
             float targetHeight = originalColliderHeight * 0.5f;
@@ -119,7 +120,7 @@ public class PlayerJumpAndCrouch : MonoBehaviour
             capsuleCollider.center = new Vector3(originalColliderCenter.x, originalColliderCenter.y - heightDifference, originalColliderCenter.z);
         }
 
-        // Move the camera down during the slide
+        // Set the camera target to be DOWN
         targetCameraLocalPosition = new Vector3(
             originalCameraLocalPosition.x,
             originalCameraLocalPosition.y - cameraDropAmount,
@@ -130,7 +131,7 @@ public class PlayerJumpAndCrouch : MonoBehaviour
     void UpdateSlide()
     {
         slideTimer -= Time.deltaTime;
-        // Let the running script handle forward movement
+        // slideSpeed has been removed from here so the player moves entirely via your other script!
 
         if (slideTimer <= 0f)
         {
@@ -142,14 +143,14 @@ public class PlayerJumpAndCrouch : MonoBehaviour
     {
         isSliding = false;
 
-        // Return the hitbox to normal
+        // Reset hitbox
         if (capsuleCollider != null)
         {
             capsuleCollider.height = originalColliderHeight;
             capsuleCollider.center = originalColliderCenter;
         }
 
-        // Move the camera back up after sliding
+        // Set the camera target to go UP again
         targetCameraLocalPosition = originalCameraLocalPosition;
 
         if (rb != null)
