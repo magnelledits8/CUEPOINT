@@ -270,6 +270,7 @@ GameObject:
   - component: {fileID: 396543992}
   - component: {fileID: 396543991}
   - component: {fileID: 396543990}
+  - component: {fileID: 396543994}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -364,6 +365,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &396543994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396543989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f39c5ce934839408c5b84c61292397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IntroVideoCarryover
 --- !u!1 &547096014
 GameObject:
   m_ObjectHideFlags: 0
@@ -824,6 +837,7 @@ GameObject:
   - component: {fileID: 1499587580}
   - component: {fileID: 1499587579}
   - component: {fileID: 1499587581}
+  - component: {fileID: 1499587582}
   m_Layer: 0
   m_Name: SceneLoader
   m_TagString: Untagged
@@ -877,6 +891,115 @@ MonoBehaviour:
   mainMenuButtons: {fileID: 0}
   pauseMenuController: {fileID: 0}
   mouseLook: {fileID: 0}
+--- !u!114 &1499587582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499587578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09216d0c729f551449fbb8e60cbf4a14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SmoothSongSelectionLoader
+  sceneName: SongSelection
+--- !u!1 &1508113617
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1508113622}
+  - component: {fileID: 1508113621}
+  - component: {fileID: 1508113620}
+  - component: {fileID: 1508113619}
+  - component: {fileID: 1508113618}
+  m_Layer: 0
+  m_Name: BackgroundPreloader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1508113618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508113617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73513543baf3c7f4888da5303b8b46b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CorridorRenderController
+  player: {fileID: 0}
+  corridorRoot: {fileID: 0}
+  renderDistanceAhead: 100
+  renderDistanceBehind: 25
+  updateInterval: 0.15
+--- !u!114 &1508113619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508113617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c618c695bfd1084ca86b04633bafab8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CuepointLevelBootstrap
+  gameplayRoot: {fileID: 0}
+  startImmediatelyInEditor: 1
+--- !u!114 &1508113620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508113617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df7f32b389b782f4a880ed43e9dc2665, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CuepointLevelLoader
+  loadingPanel: {fileID: 0}
+--- !u!114 &1508113621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508113617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5037120dc71d02e48848f6901ac626aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CuepointBackgroundPreloader
+  sharedAssets: {fileID: 11400000, guid: a1e612f6cc701034ba4df43f2e5bc051, type: 2}
+  firstLevelScene: Level1
+  preloadFirstLevel: 0
+  preloadAudio: 0
+  warmUpShaders: 1
+--- !u!4 &1508113622
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508113617}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.92427, y: 0, z: 24.20543}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1536948569
 GameObject:
   m_ObjectHideFlags: 0
@@ -1477,3 +1600,4 @@ SceneRoots:
   - {fileID: 396543993}
   - {fileID: 1052553214}
   - {fileID: 1059114797}
+  - {fileID: 1508113622}
