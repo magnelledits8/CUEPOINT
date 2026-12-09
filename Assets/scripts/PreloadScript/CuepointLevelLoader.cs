@@ -1,107 +1,90 @@
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class CuepointLevelLoader : MonoBehaviour
 {
+    [Header("Loading Settings")]
     public GameObject loadingPanel;
 
-    private bool isTransitioning;
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip clickSound;
+
+    public bool IsLoading { get; private set; }
+    public float LoadingProgress { get; private set; }
 
     public void LoadLevel(string sceneName)
     {
-        if (isTransitioning)
+        if (IsLoading)
             return;
+
+        if (string.IsNullOrWhiteSpace(sceneName))
+        {
+            Debug.LogError("No scene name assigned.");
+            return;
+        }
+
+        if (!Application.CanStreamedLevelBeLoaded(sceneName))
+        {
+            Debug.LogError("Scene missing from Build Profiles: " + sceneName);
+            return;
+        }
 
         StartCoroutine(LoadLevelRoutine(sceneName));
     }
 
     private IEnumerator LoadLevelRoutine(string sceneName)
     {
-        isTransitioning = true;
+        IsLoading = true;
+        LoadingProgress = 0f;
+
+        if (audioSource != null && clickSound != null)
+            audioSource.PlayOneShot(clickSound);
 
         if (loadingPanel != null)
             loadingPanel.SetActive(true);
 
+        yield return null;
+
         CuepointBackgroundPreloader preloader =
             CuepointBackgroundPreloader.Instance;
 
-        if (preloader == null)
+        if (preloader != null)
         {
-            Debug.LogError("Background Preloader is missing.");
+            while (!preloader.SharedAssetsReady)
+                yield return null;
+        }
 
-            ResetLoading();
+        Time.timeScale = 1f;
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync(
+            sceneName,
+            LoadSceneMode.Single
+        );
+
+        if (operation == null)
+        {
+            IsLoading = false;
+
+            if (loadingPanel != null)
+                loadingPanel.SetActive(false);
+
+            Debug.LogError("Failed to load: " + sceneName);
             yield break;
         }
 
-        Scene menuScene =
-            SceneManager.GetActiveScene();
+        while (!operation.isDone)
+        {
+            LoadingProgress = Mathf.Clamp01(
+                operation.progress / 0.9f
+            );
 
-        while (!preloader.SharedAssetsReady)
             yield return null;
-
-        yield return preloader.PrepareLevel(sceneName);
-
-        Scene levelScene =
-            SceneManager.GetSceneByName(sceneName);
-
-        if (!levelScene.IsValid() || !levelScene.isLoaded)
-        {
-            Debug.LogError("Level could not be loaded.");
-
-            ResetLoading();
-            yield break;
         }
 
-        CuepointLevelBootstrap bootstrap = null;
-
-        foreach (GameObject root in
-                 levelScene.GetRootGameObjects())
-        {
-            bootstrap =
-                root.GetComponentInChildren
-                    <CuepointLevelBootstrap>(true);
-
-            if (bootstrap != null)
-                break;
-        }
-
-        if (bootstrap == null ||
-            bootstrap.gameplayRoot == null)
-        {
-            Debug.LogError("Level Bootstrap is missing.");
-
-            ResetLoading();
-            yield break;
-        }
-
-        SceneManager.SetActiveScene(levelScene);
-
-        // Disable the old menu before gameplay starts.
-        if (menuScene != levelScene)
-        {
-            foreach (GameObject root in
-                     menuScene.GetRootGameObjects())
-            {
-                root.SetActive(false);
-            }
-        }
-
-        bootstrap.BeginGameplay();
-
-        if (menuScene != levelScene)
-        {
-            SceneManager.UnloadSceneAsync(menuScene);
-        }
-
-        isTransitioning = false;
-    }
-
-    private void ResetLoading()
-    {
-        if (loadingPanel != null)
-            loadingPanel.SetActive(false);
-
-        isTransitioning = false;
+        LoadingProgress = 1f;
+        IsLoading = false;
     }
 }

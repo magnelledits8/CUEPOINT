@@ -3,8 +3,28 @@
   "WorkspaceRootPath": "D:\\New folder (2)\\CUEPOINT\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\New folder (2)\\CUEPOINT\\Assets\\scripts\\PreloadScript\\CorridorRenderController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\scripts\\PreloadScript\\CorridorRenderController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\new folder (2)\\cuepoint\\assets\\scripts\\pausemenucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\pausemenucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\new folder (2)\\cuepoint\\assets\\textmesh pro\\shaders\\tmp_sdf-mobile.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\textmesh pro\\shaders\\tmp_sdf-mobile.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\SongSelectionController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\SongSelection\\SongSelectionController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\new folder (2)\\cuepoint\\assets\\songselection\\songmusicplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\songselection\\songmusicplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\new folder (2)\\cuepoint\\assets\\scripts\\preloadscript\\cuepointlevelloader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\preloadscript\\cuepointlevelloader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\new folder (2)\\cuepoint\\assets\\scripts\\preloadscript\\corridorrendercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\preloadscript\\corridorrendercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -19,6 +39,58 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "PauseMenuController.cs",
+              "DocumentMoniker": "D:\\New folder (2)\\CUEPOINT\\Assets\\scripts\\PauseMenuController.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\PauseMenuController.cs",
+              "ToolTip": "D:\\New folder (2)\\CUEPOINT\\Assets\\scripts\\PauseMenuController.cs",
+              "RelativeToolTip": "Assets\\scripts\\PauseMenuController.cs",
+              "ViewState": "AgIAAMUAAAAAAAAAAAAIwPEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T05:29:30.881Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TMP_SDF-Mobile.shader",
+              "DocumentMoniker": "D:\\New folder (2)\\CUEPOINT\\Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile.shader",
+              "RelativeDocumentMoniker": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile.shader",
+              "ToolTip": "D:\\New folder (2)\\CUEPOINT\\Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile.shader",
+              "RelativeToolTip": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile.shader",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2026-12-09T04:09:23.044Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SongMusicPlayer.cs",
+              "DocumentMoniker": "D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\SongMusicPlayer.cs",
+              "RelativeDocumentMoniker": "Assets\\SongSelection\\SongMusicPlayer.cs",
+              "ToolTip": "D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\SongMusicPlayer.cs",
+              "RelativeToolTip": "Assets\\SongSelection\\SongMusicPlayer.cs",
+              "ViewState": "AgIAAMQCAAAAAAAAAAAIwPACAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T03:37:50.452Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CuepointLevelLoader.cs",
+              "DocumentMoniker": "D:\\New folder (2)\\CUEPOINT\\Assets\\scripts\\PreloadScript\\CuepointLevelLoader.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\PreloadScript\\CuepointLevelLoader.cs",
+              "ToolTip": "D:\\New folder (2)\\CUEPOINT\\Assets\\scripts\\PreloadScript\\CuepointLevelLoader.cs",
+              "RelativeToolTip": "Assets\\scripts\\PreloadScript\\CuepointLevelLoader.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAIwFoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T03:28:26.552Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "CorridorRenderController.cs",
               "DocumentMoniker": "D:\\New folder (2)\\CUEPOINT\\Assets\\scripts\\PreloadScript\\CorridorRenderController.cs",
               "RelativeDocumentMoniker": "Assets\\scripts\\PreloadScript\\CorridorRenderController.cs",
@@ -27,6 +99,19 @@
               "ViewState": "AgIAAGQAAAAAAAAAAAAIwJAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T01:00:38.654Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SongSelectionController.cs",
+              "DocumentMoniker": "D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\SongSelectionController.cs",
+              "RelativeDocumentMoniker": "Assets\\SongSelection\\SongSelectionController.cs",
+              "ToolTip": "D:\\New folder (2)\\CUEPOINT\\Assets\\SongSelection\\SongSelectionController.cs",
+              "RelativeToolTip": "Assets\\SongSelection\\SongSelectionController.cs",
+              "ViewState": "AgIAALgAAAAAAAAAAAAIwOQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T03:27:25.422Z",
               "EditorCaption": ""
             }
           ]

@@ -1,8 +1,8 @@
 
-using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
+using TMPro;
+using System;
 
 public class SongSelectionController : MonoBehaviour
 {
@@ -10,9 +10,14 @@ public class SongSelectionController : MonoBehaviour
     public Button playTrackButton;
     public ButtonHoverSwap playTrackHover;
 
+    [Header("Level Loading")]
+    public CuepointLevelLoader levelLoader;
+
+    [Header("Music Player")]
+    public SongMusicPlayer musicPlayer;
+
     private SongItemUI selectedSong;
     private SongItemUI[] songs;
-    private bool isLoadingLevel;
 
     private void Awake()
     {
@@ -24,11 +29,17 @@ public class SongSelectionController : MonoBehaviour
             song.SetSelected(false);
         }
 
-        selectedSong = null;
+        if (musicPlayer != null)
+        {
+            musicPlayer.songSelectionController = this;
+        }
 
         if (playTrackButton != null)
         {
-            playTrackButton.onClick.AddListener(PlaySelectedSong);
+            playTrackButton.onClick.AddListener(
+                PlaySelectedSong
+            );
+
             playTrackButton.interactable = false;
         }
     }
@@ -54,7 +65,10 @@ public class SongSelectionController : MonoBehaviour
         if (song == null)
             return;
 
-        // Deselect the previous song.
+        if (levelLoader != null && levelLoader.IsLoading)
+            return;
+
+        // Deselect the previously selected song.
         if (selectedSong != null)
             selectedSong.SetSelected(false);
 
@@ -62,86 +76,153 @@ public class SongSelectionController : MonoBehaviour
         selectedSong = song;
         selectedSong.SetSelected(true);
 
-        // Show the PlayTrack icon and text.
         if (playTrackHover != null)
             playTrackHover.SelectSong();
 
         if (playTrackButton != null)
             playTrackButton.interactable = true;
 
-        // Stop music from Intro 1 or Menu.
+        // Stop music from the intro and main menu.
         IntroVideoCarryover.StopIntroAudio();
         MenuMusicController.StopMenuMusic();
 
-        // Prepare the selected level's music in the background, if assigned.
-        // This does NOT load or activate the gameplay scene.
-        PreloadSelectedMusic(song);
-
-        Debug.Log("Selected song: " + song.name);
+        // Play the selected song using its displayed title.
+        if (musicPlayer != null)
+        {
+            musicPlayer.PlaySong(
+                song.gameplayMusicClip,
+                ReadSongName(song)
+            );
+        }
     }
 
-    private void PreloadSelectedMusic(SongItemUI song)
+    private string ReadSongName(SongItemUI song)
     {
-        AudioClip clip = song.gameplayMusicClip;
+        Transform[] children =
+            song.GetComponentsInChildren<Transform>(true);
 
-        if (clip == null || clip.loadState != AudioDataLoadState.Unloaded)
-            return;
-
-        // LoadAudioData can block when Load In Background is disabled.
-        // Never block the song-selection UI just to preload a clip.
-        if (!clip.loadInBackground)
+        foreach (Transform child in children)
         {
-            Debug.LogWarning(
-                "SongSelectionController: Enable 'Load In Background' on " +
-                clip.name + " before preloading this song."
-            );
-            return;
+            string objectName =
+                child.name.Replace(" ", "");
+
+            if (!string.Equals(
+                objectName,
+                "SongName",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            // Support TextMeshPro.
+            TMP_Text tmp = child.GetComponent<TMP_Text>();
+
+            if (tmp != null)
+                return tmp.text;
+
+            // Support standard Unity Text.
+            Text text = child.GetComponent<Text>();
+
+            if (text != null)
+                return text.text;
+
+            // Also support nested text components.
+            tmp = child.GetComponentInChildren<TMP_Text>(true);
+
+            if (tmp != null)
+                return tmp.text;
+
+            text = child.GetComponentInChildren<Text>(true);
+
+            if (text != null)
+                return text.text;
         }
 
-        clip.LoadAudioData();
+        Debug.LogWarning(
+            "Song Name text not found on " + song.name,
+            song
+        );
+
+        return "";
+    }
+
+    public void StepSong(int direction)
+    {
+        if (selectedSong == null)
+            return;
+
+        if (levelLoader != null && levelLoader.IsLoading)
+            return;
+
+        // Refresh the list in case new songs were added.
+        songs = GetComponentsInChildren<SongItemUI>(true);
+
+        int currentIndex =
+            Array.IndexOf(songs, selectedSong);
+
+        if (currentIndex < 0)
+            return;
+
+        // Find the next available song.
+        for (int i = 1; i <= songs.Length; i++)
+        {
+            int newIndex =
+                (currentIndex +
+                direction * i +
+                songs.Length * 2) % songs.Length;
+
+            SongItemUI candidate = songs[newIndex];
+
+            if (!candidate.gameObject.activeInHierarchy)
+                continue;
+
+            if (candidate.gameplayMusicClip == null)
+                continue;
+
+            Button songButton =
+                candidate.GetComponent<Button>();
+
+            if (songButton != null &&
+                songButton.isActiveAndEnabled &&
+                songButton.interactable)
+            {
+                // Use the existing song button so the cover
+                // preview and selection update together.
+                songButton.onClick.Invoke();
+
+                return;
+            }
+        }
     }
 
     public void PlaySelectedSong()
     {
-        if (selectedSong == null || isLoadingLevel)
+        if (selectedSong == null)
+            return;
+
+        if (levelLoader == null)
+            return;
+
+        if (levelLoader.IsLoading)
             return;
 
         string sceneName = selectedSong.sceneName;
 
-        if (string.IsNullOrWhiteSpace(sceneName))
+        if (string.IsNullOrWhiteSpace(sceneName) ||
+            !Application.CanStreamedLevelBeLoaded(sceneName))
         {
-            Debug.LogWarning("No scene assigned!");
+            Debug.LogError(
+                "Scene missing from Build Profiles: " +
+                sceneName
+            );
+
             return;
         }
 
-        StartCoroutine(LoadSelectedLevel(sceneName));
-    }
+        // Stop the music player before entering gameplay.
+        if (musicPlayer != null)
+            musicPlayer.StopMusic();
 
-    private IEnumerator LoadSelectedLevel(string sceneName)
-    {
-        isLoadingLevel = true;
-
-        if (playTrackButton != null)
-            playTrackButton.interactable = false;
-
-        // Asynchronous loading reduces the chance of a frozen menu.
-        // No additional loading screen or fade is introduced.
-        AsyncOperation load = SceneManager.LoadSceneAsync(
-            sceneName,
-            LoadSceneMode.Single
-        );
-
-        if (load == null)
-        {
-            Debug.LogError("Could not load scene: " + sceneName);
-            isLoadingLevel = false;
-
-            if (playTrackButton != null)
-                playTrackButton.interactable = true;
-
-            yield break;
-        }
-
-        yield return load;
+        levelLoader.LoadLevel(sceneName);
     }
 }

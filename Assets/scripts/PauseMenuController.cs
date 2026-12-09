@@ -17,7 +17,6 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private PlayerShooting playerShooting;
 
     [Header("Scene Names")]
-    [SerializeField] private string gameplayScene = "Level1";
     [SerializeField] private string menuScene = "Menu";
 
     [Header("Controls")]
@@ -80,7 +79,7 @@ public class PauseMenuController : MonoBehaviour
         previousCursorVisible = Cursor.visible;
         previousCursorLockState = Cursor.lockState;
 
-        // Save which player controls are active
+        // Save which player controls are active.
         if (mouseLook != null)
         {
             mouseLookWasEnabled = mouseLook.enabled;
@@ -93,7 +92,7 @@ public class PauseMenuController : MonoBehaviour
             playerShooting.enabled = false;
         }
 
-        // Pause the game and sound
+        // Pause the game and sound.
         Time.timeScale = 0f;
         AudioListener.pause = true;
 
@@ -118,8 +117,7 @@ public class PauseMenuController : MonoBehaviour
         if (pauseMenu != null)
             pauseMenu.SetActive(false);
 
-        // Resume the game and sound
-        // Wait before enabling player controls
+        // Resume the game and sound.
         Time.timeScale = 1f;
         AudioListener.pause = false;
 
@@ -130,22 +128,20 @@ public class PauseMenuController : MonoBehaviour
 
     private IEnumerator ResumeControlsSafely()
     {
-        // Wait until the mouse button is released
-        // This also works while the game is paused
+        // Wait until the mouse button is released.
         while (Mouse.current != null &&
                Mouse.current.leftButton.isPressed)
         {
             yield return null;
         }
 
-        // Wait one more frame
-        // Stop the menu click from shooting
+        // Prevent the menu click from shooting.
         yield return null;
 
         Cursor.lockState = previousCursorLockState;
         Cursor.visible = previousCursorVisible;
 
-        // Skip the first frame after locking the mouse
+        // Skip the first frame after locking the mouse.
         yield return null;
 
         RestorePlayerControls();
@@ -166,8 +162,14 @@ public class PauseMenuController : MonoBehaviour
 
     public void RestartGame()
     {
+        // Get the currently active level.
+        Scene currentScene = SceneManager.GetActiveScene();
+
+        // Reset pause and audio before restarting.
         ResetPauseState();
-        SceneManager.LoadScene(gameplayScene);
+
+        // Reload the current level instead of a fixed scene.
+        SceneManager.LoadScene(currentScene.buildIndex);
     }
 
     public void BackToMenu()

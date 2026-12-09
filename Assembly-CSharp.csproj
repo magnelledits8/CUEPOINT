@@ -112,6 +112,7 @@
     <Compile Include="Assets\scripts\IntroController.cs" />
     <Compile Include="Assets\scripts\PreloadScript\SharedGameAssets\CuepointPreloadAssets.cs" />
     <Compile Include="Assets\SongSelection\SongItemUI.cs" />
+    <Compile Include="Assets\SongSelection\SongMusicPlayer.cs" />
     <Compile Include="Assets\Scenes\CuepointLoadTimer.cs" />
     <Compile Include="Assets\scripts\PauseMenuController.cs" />
     <Compile Include="Assets\scripts\Targets\HitSoundListener.cs" />
